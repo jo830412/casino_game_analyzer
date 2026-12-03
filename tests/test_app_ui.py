@@ -54,7 +54,7 @@ class ReportContextTests(unittest.TestCase):
         caption_values = [item.value for item in self.app.caption]
 
         self.assertIn(
-            "**模型**：Gemini 3.5 Flash（推薦）",
+            "**模型**：Gemini 4 Hydrogen（推薦）",
             markdown_values,
         )
         self.assertIn(

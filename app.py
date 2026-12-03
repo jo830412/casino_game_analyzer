@@ -278,8 +278,8 @@ with st.sidebar:
         MODEL_IDS,
         format_func=model_display_name,
         help=(
-            "建議使用 Gemini 3.5 Flash（適合影片分析與結構化報告）。"
-            "Preview 模型可能變動；Pro 模型偏重品質，但通常需要付費額度。"
+            "Hydrogen 為預設，支援免費額度。Neon 和 Carbon 需要付費 API 方案。"
+            "3.5 Flash-Lite 適合優先考量成本的分析。"
         )
     )
 
