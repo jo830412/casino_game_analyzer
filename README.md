@@ -34,18 +34,11 @@ Or double-click `run_app.bat`.
    - Repository: `jo830412/casino_game_analyzer`
    - Branch: `main`
    - Main file path: `app.py`
-3. Open **Advanced settings**.
-4. Optional: In **Secrets**, add an internal access password:
-
-```toml
-APP_PASSWORD = "optional-internal-password"
-```
-
-`APP_PASSWORD` is optional. If it is set, users must enter the password before using the app.
+3. Deploy the app and share the generated Streamlit URL with your team.
 
 The current deployment is intended for personal API Key usage. Do not set `GEMINI_API_KEY` unless the company later prepares an official shared key. When `GEMINI_API_KEY` is not set, each user enters their own Gemini API Key in the sidebar, and usage is billed to that user's Google AI account.
 
-5. Deploy the app and share the generated Streamlit URL with your team.
+Anyone who can open the deployed app can access the analysis history stored by that deployment. Use the hosting provider's access controls for deployments that contain internal reports.
 
 ## Notes
 

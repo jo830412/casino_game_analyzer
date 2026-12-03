@@ -16,6 +16,23 @@ def make_history_record():
     }
 
 
+class AppAccessTests(unittest.TestCase):
+    def test_workbench_opens_with_legacy_password_secret(self):
+        app = AppTest.from_file("app.py", default_timeout=20)
+        app.session_state["analysis_history"] = []
+        app.secrets["APP_PASSWORD"] = "legacy-test-password"
+        app.run()
+
+        self.assertFalse(list(app.exception))
+        input_labels = [item.label for item in app.text_input]
+        self.assertNotIn("請輸入使用密碼", input_labels)
+        self.assertIn("輸入個人 Gemini API Key", input_labels)
+        analyze_button = next(
+            item for item in app.button if item.label == "🚀 開始深度分析"
+        )
+        self.assertTrue(analyze_button.disabled)
+
+
 class ReportContextTests(unittest.TestCase):
     def setUp(self):
         self.app = AppTest.from_file("app.py", default_timeout=20)

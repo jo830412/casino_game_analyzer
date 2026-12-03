@@ -241,11 +241,8 @@ if "styled_html" not in st.session_state:
     st.session_state["styled_html"] = ""
 if "analysis_history" not in st.session_state:
     st.session_state["analysis_history"] = load_analysis_history()
-if "access_granted" not in st.session_state:
-    st.session_state["access_granted"] = False
 
 server_api_key = get_secret_value("GEMINI_API_KEY")
-app_password = get_secret_value("APP_PASSWORD")
 
 title_col, theme_col = st.columns([5, 1], vertical_alignment="center")
 with title_col:
@@ -264,18 +261,6 @@ if st.session_state.get("theme_native_sync_error"):
     )
 st.caption("🏷️ 版本：v1.4.1 (介面與體驗優化)")
 st.markdown("快速比較自家產品與市面競品的遊玩體驗差異，並產生具有體感的結構化改善報告。")
-
-if app_password and not st.session_state["access_granted"]:
-    with st.container(border=True):
-        st.subheader("🔐 內部工具登入")
-        entered_password = st.text_input("請輸入使用密碼", type="password")
-        if st.button("進入工具", type="primary"):
-            if entered_password == app_password:
-                st.session_state["access_granted"] = True
-                st.rerun()
-            else:
-                st.error("密碼不正確，請確認後再試。")
-    st.stop()
 
 # 側邊欄：設定
 with st.sidebar:
